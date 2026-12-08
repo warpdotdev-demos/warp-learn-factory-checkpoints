@@ -5,10 +5,10 @@ repositories:
   - owner: YOUR_GITHUB_ORG
     name: my-markdown-app
 agentDefaults:
-  model: glm-5.3-flash-fireworks
+  model: claude-5-5-sonnet-high
   runner: default
 selfImprovement:
-  failedRunThreshold: 5
+  failedRunThreshold: 3
 blueprint:
   worker: foreman
   start:

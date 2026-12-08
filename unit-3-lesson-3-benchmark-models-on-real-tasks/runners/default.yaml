@@ -1,0 +1,8 @@
+platform:
+  os: linux
+  arch: x86_64
+  linux:
+    dockerImage: warpdotdev/dev-base:latest
+setupCommands:
+  - if [ "$(id -u)" = 0 ]; then S=""; else S=sudo; fi; $S apt-get update -qq && $S apt-get install -y -qq --no-install-recommends libglib2.0-0 libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 xvfb || true
+  - if [ "$(id -u)" = 0 ]; then S=""; else S=sudo; fi; $S apt-get install -y -qq --no-install-recommends libgtk-3-0t64 libx11-xcb1 libxtst6 libxss1 libxext6 libx11-6 libxcb1 || $S apt-get install -y -qq --no-install-recommends libgtk-3-0 libx11-xcb1 libxtst6 libxss1 libxext6 libx11-6 libxcb1 || true

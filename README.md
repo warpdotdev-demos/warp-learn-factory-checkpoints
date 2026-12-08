@@ -9,6 +9,9 @@ Reference factory definitions for [Build a self-improving software factory](http
 | [`unit-2-lesson-3-tackle-larger-features-with-specs`](unit-2-lesson-3-tackle-larger-features-with-specs) | Route work with triage and specs |
 | [`unit-2-lesson-4-add-verification-and-merge-risk`](unit-2-lesson-4-add-verification-and-merge-risk) | Add verification and merge risk |
 | [`unit-2-lesson-5-close-the-loop-with-alert-monitoring`](unit-2-lesson-5-close-the-loop-with-alert-monitoring) | Close the loop with alert monitoring |
+| [`unit-3-lesson-1-measure-quality-with-scorers`](unit-3-lesson-1-measure-quality-with-scorers) | Measure quality with scorers |
+| [`unit-3-lesson-2-close-the-self-improvement-loop`](unit-3-lesson-2-close-the-self-improvement-loop) | Close the self-improvement loop |
+| [`unit-3-lesson-3-benchmark-models-on-real-tasks`](unit-3-lesson-3-benchmark-models-on-real-tasks) | Benchmark models on real tasks |
 | [`unit-3-lesson-4-code-review-stage`](unit-3-lesson-4-code-review-stage) | Benchmark factory configurations (code review stage) |
 
 The app these factories work on is [warp-learn-markdown-app](https://github.com/warpdotdev-demos/warp-learn-markdown-app).

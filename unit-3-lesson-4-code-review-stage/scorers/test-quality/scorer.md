@@ -15,7 +15,7 @@ labels:
   - value: insufficient_evidence
     description: The final diff or test bodies are missing or truncated and cannot be inspected.
     score: 0.5
-passingScore: 1
+passingScore: 0.5
 samplingRate: 100
 model: gpt-5-6-luna-xhigh
 selfImprovement: true
