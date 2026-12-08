@@ -1,6 +1,6 @@
 # Warp Learn factory checkpoints
 
-Reference factory definitions for [Build a self-improving software factory](https://www.warp.dev/learn). Each folder is the complete factory definition at the end of one Unit 2 lesson, so you can compare it with yours or start a lesson from a known-good state.
+Reference factory definitions for [Build a self-improving software factory](https://www.warp.dev/learn). Each folder is the complete factory definition at the end of a lesson, so you can compare it with yours or start a lesson from a known-good state.
 
 | Folder | Lesson |
 | --- | --- |
@@ -9,6 +9,7 @@ Reference factory definitions for [Build a self-improving software factory](http
 | [`unit-2-lesson-3-tackle-larger-features-with-specs`](unit-2-lesson-3-tackle-larger-features-with-specs) | Route work with triage and specs |
 | [`unit-2-lesson-4-add-verification-and-merge-risk`](unit-2-lesson-4-add-verification-and-merge-risk) | Add verification and merge risk |
 | [`unit-2-lesson-5-close-the-loop-with-alert-monitoring`](unit-2-lesson-5-close-the-loop-with-alert-monitoring) | Close the loop with alert monitoring |
+| [`unit-3-lesson-4-code-review-stage`](unit-3-lesson-4-code-review-stage) | Benchmark factory configurations (code review stage) |
 
 The app these factories work on is [warp-learn-markdown-app](https://github.com/warpdotdev-demos/warp-learn-markdown-app).
 

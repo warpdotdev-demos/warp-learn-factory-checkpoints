@@ -1,0 +1,83 @@
+schemaVersion: v1alpha2
+name: Markdown App Factory
+alias: markdown-app-factory
+repositories:
+  - owner: YOUR_GITHUB_ORG
+    name: my-markdown-app
+agentDefaults:
+  model: glm-5.3-flash-fireworks
+  runner: default
+selfImprovement:
+  failedRunThreshold: 5
+blueprint:
+  worker: foreman
+  start:
+    to: triage
+  stages:
+    triage:
+      worker: builder
+      inputs: |-
+        request: the requester's ask in its exact words, with links and attachments.
+      outputs: |-
+        goal: answer, change, or unclear.
+        issue: the issue URL, or the decision that the work needs no issue.
+        complexity: the assessed size, and any behavior choices left open.
+        spec: whether a spec is needed, and why.
+      prompt:
+        file: stages/triage.md
+      to:
+        - stage: spec
+          when: A spec is needed, or the requester asked for one.
+        - stage: implement
+          when: The goal is a change, and no spec is needed.
+        - stage: handoff
+          when: Otherwise. The request was answer-only, or is unclear and waiting on the requester.
+    spec:
+      worker: builder
+      inputs: |-
+        request: the requester's ask in its exact words, with links and attachments.
+      outputs: |-
+        spec_pr: the draft pull request holding the committed spec.
+        decisions: the choices the requester made, and the assumptions recorded.
+      prompt:
+        file: stages/spec.md
+      to:
+        - stage: implement
+          when: The requester approved the spec.
+        - stage: spec
+          when: The requester gave feedback on the spec. Revise it on the same branch and pull request.
+    implement:
+      worker: builder
+      inputs: |-
+        triage: the triage outputs, with the request they came from.
+        spec: the approved spec pull request, when there is one.
+        review: the unambiguous findings from the last review, when this is a revision.
+      outputs: |-
+        pr: the pull request that was opened or updated.
+        verification: what was run and what it proved.
+      prompt:
+        file: stages/implement.md
+      to: review
+    review:
+      worker: builder
+      inputs: |-
+        pr: the pull request to review.
+        triage: the triage outputs, with the request they came from.
+        spec: the approved spec pull request, when there is one.
+      outputs: |-
+        verdict: accepted, revision_needed, or human_decision_needed.
+        findings: each finding with location, severity, problem, impact, correction, and its unambiguous or ambiguous classification.
+        round: how many times this pull request has been reviewed.
+      prompt:
+        file: stages/review.md
+      to:
+        - stage: implement
+          when: The verdict is revision_needed and this was round 1 or 2. Fix the unambiguous findings as the review wrote them, nothing more.
+        - stage: handoff
+          when: The verdict is accepted, or human_decision_needed with those findings posted on the pull request, or round 3 ended with findings still open; post the open findings on the pull request first.
+    handoff:
+      worker: foreman
+      inputs: |-
+        report: the builder's result, summary, and links, with the review verdict and any findings left for a human.
+      prompt: Deliver the PR to the requester.
+      to: end
